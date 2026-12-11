@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Página Chida</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+        color: #222;
+        transition: 0.3s;
+    }
+
+    header {
+        background: #6c35bd;
+        color: white;
+        text-align: center;
+        padding: 30px;
+    }
+
+    nav {
+        background: #492080;
+        padding: 15px;
+        text-align: center;
+        position: sticky;
+        top: 0;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 12px;
+        font-weight: bold;
+    }
+
+    nav a:hover {
+        color: #ffd6ff;
+    }
+
+    main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 25px;
+    }
+
+    section {
+        background: white;
+        padding: 25px;
+        margin-bottom: 25px;
+        border-radius: 18px;
+        box-shadow: 0 5px 15px #0002;
+    }
+
+    h2 {
+        color: #6c35bd;
+    }
+
+    button {
+        background: #6c35bd;
+        color: white;
+        border: none;
+        padding: 12px 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 5px;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #492080;
+        transform: scale(1.04);
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+    }
+
+    .tarjetas {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+    }
+
+    .tarjeta {
+        background: #f1e7ff;
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+    }
+
+    progress {
+        width: 100%;
+        height: 25px;
+    }
+
+    footer {
+        background: #492080;
+        color: white;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .oscuro {
+        background: #171522;
+        color: white;
+    }
+
+    .oscuro section {
+        background: #292638;
+        color: white;
+    }
+
+    .oscuro .tarjeta {
+        background: #39324f;
+    }
+
+    .oscuro h2 {
+        color: #d8b4fe;
+    }
+
+    #resultado {
+        font-size: 22px;
+        font-weight: bold;
+        margin-top: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>✨ Mi Página Web ✨</h1>
+    <p>Aprendiendo HTML, CSS y JavaScript</p>
+    <p id="reloj"></p>
+    <button onclick="modoOscuro()">🌙 Cambiar tema</button>
+</header>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#elementos">Elementos</a>
+    <a href="#formulario">Formulario</a>
+    <a href="#calculadora">Calculadora</a>
+</nav>
+
+<main>
+
+<section id="inicio">
+    <h2>🏠 Bienvenido</h2>
+    <p>Esta es una página web con <b>HTML</b>, <i>CSS</i> y <u>JavaScript</u>.</p>
+    <p>También podemos utilizar:</p>
+    <ul>
+        <li>Listas</li>
+        <li>Imágenes</li>
+        <li>Botones</li>
+        <li>Formularios</li>
+    </ul>
+
+    <button onclick="saludar()">¡Presióname!</button>
+</section>
+
+<section id="elementos">
+    <h2>🎨 Elementos bonitos</h2>
+
+    <div class="tarjetas">
+        <div class="tarjeta">
+            <h3>🌸 HTML</h3>
+            <p>Estructura de la página.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>🎨 CSS</h3>
+            <p>Colores y diseños.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>⚡ JavaScript</h3>
+            <p>Funciones interactivas.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>📊 Barra de progreso</h2>
+    <progress id="barra" value="30" max="100"></progress>
+    <p id="porcentaje">30% completado</p>
+    <button onclick="progreso()">Aumentar progreso</button>
+</section>
+
+<section id="formulario">
+    <h2>📝 Formulario de contacto</h2>
+
+    <form onsubmit="enviar(event)">
+        <label>Nombre:</label>
+        <input type="text" id="nombre" placeholder="Escribe tu nombre" required>
+
+        <label>Edad:</label>
+        <input type="number" min="1" max="120" placeholder="Tu edad" required>
+
+        <label>Color favorito:</label>
+        <input type="color">
+
+        <label>Fecha:</label>
+        <input type="date">
+
+        <label>¿Qué te gusta?</label>
+        <select>
+            <option>Música</option>
+            <option>Videojuegos</option>
+            <option>Películas</option>
+            <option>Leer</option>
+        </select>
+
+        <label>Mensaje:</label>
+        <textarea rows="4" placeholder="Escribe algo..."></textarea>
+
+        <button type="submit">Enviar formulario</button>
+    </form>
+</section>
+
+<section id="calculadora">
+    <h2>🧮 Calculadora sencilla</h2>
+
+    <input type="number" id="num1" placeholder="Primer número">
+    <input type="number" id="num2" placeholder="Segundo número">
+
+    <button onclick="calcular('+')">Sumar</button>
+    <button onclick="calcular('-')">Restar</button>
+    <button onclick="calcular('*')">Multiplicar</button>
+    <button onclick="calcular('/')">Dividir</button>
+
+    <p id="resultado">Resultado: --</p>
+</section>
+
+</main>
+
+<footer>
+    <p>💜 Creado por mí | Mi primera página web</p>
+    <p>HTML + CSS + JavaScript</p>
+</footer>
+
+<script>
+
+function saludar() {
+    alert("¡Hola! Bienvenido a mi página web 💜");
+}
+
+function modoOscuro() {
+    document.body.classList.toggle("oscuro");
+}
+
+function reloj() {
+    document.getElementById("reloj").textContent =
+        new Date().toLocaleString("es-MX");
+}
+
+setInterval(reloj, 1000);
+reloj();
+
+let avance = 30;
+
+function progreso() {
+    avance += 10;
+
+    if (avance > 100) {
+        avance = 0;
+    }
+
+    document.getElementById("barra").value = avance;
+    document.getElementById("porcentaje").textContent =
+        avance + "% completado";
+}
+
+function enviar(event) {
+    event.preventDefault();
+
+    let nombre = document.getElementById("nombre").value;
+
+    alert("¡Formulario recibido, " + nombre + "!");
+
+}
+
+function calcular(operacion) {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    let resultado;
+
+    if (operacion === "+") resultado = a + b;
+    if (operacion === "-") resultado = a - b;
+    if (operacion === "*") resultado = a * b;
+
+    if (operacion === "/") {
+        if (b === 0) {
+            document.getElementById("resultado").textContent =
+                "No se puede dividir entre cero";
+            return;
+        }
+
+        resultado = a / b;
+    }
+
+    document.getElementById("resultado").textContent =
+        "Resultado: " + resultado;
+}
+
+</script>
+
+</body>
+</html>
